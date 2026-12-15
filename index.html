@@ -43,6 +43,7 @@
     .edu .timeline-item{grid-template-columns:64px 1fr auto;grid-template-areas:"logo main date";gap:6px 24px;padding:26px 0;align-items:start;}
     .edu .edu-logo{grid-area:logo;width:56px;height:56px;object-fit:contain;justify-self:center;}
     .edu .edu-main{grid-area:main;}
+    .edu .logo-stanford{transform:scale(1.4);}   /* crest has wide empty margins in its file; scale so it matches the round seals */
     .edu .edu-date{grid-area:date;font-size:.88rem;color:var(--muted);white-space:nowrap;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums;}
     .edu .tl-role{font-size:1.08rem;font-weight:600;line-height:1.35;margin-bottom:4px;}
     .edu .tl-org{font-size:.95rem;margin-bottom:8px;}
@@ -219,7 +220,7 @@
       <h2 class="sec-title fi">Academic Background</h2>
       <div class="timeline edu">
         <div class="timeline-item fi">
-          <img src="Logos/Stanford-Logo.avif" alt="Stanford" class="edu-logo">
+          <img src="Logos/Stanford-Logo.avif" alt="Stanford" class="edu-logo logo-stanford">
           <div class="edu-main">
             <p class="tl-role">Doctor of Philosophy in Chemical Engineering</p>
             <p class="tl-org">Stanford University</p>
