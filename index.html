@@ -39,6 +39,14 @@
     .timeline{display:flex;flex-direction:column;}
     .timeline-item{display:grid;grid-template-columns:128px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);}
     .timeline-item:last-child{border-bottom:none;}
+    /* Education: logo | text | date, one tidy row per entry */
+    .edu .timeline-item{grid-template-columns:64px 1fr auto;grid-template-areas:"logo main date";gap:6px 24px;padding:26px 0;align-items:start;}
+    .edu .edu-logo{grid-area:logo;width:56px;height:56px;object-fit:contain;justify-self:center;}
+    .edu .edu-main{grid-area:main;}
+    .edu .edu-date{grid-area:date;font-size:.88rem;color:var(--muted);white-space:nowrap;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums;}
+    .edu .tl-role{font-size:1.08rem;font-weight:600;line-height:1.35;margin-bottom:4px;}
+    .edu .tl-org{font-size:.95rem;margin-bottom:8px;}
+    .edu .tl-desc{font-size:.9rem;}
     .tl-left{display:flex;flex-direction:column;align-items:center;gap:6px;}
     .tl-date{font-size:.78rem;color:var(--muted);line-height:1.5;text-align:center;}
     .tl-role{font-size:.98rem;font-weight:500;margin-bottom:2px;}
@@ -104,6 +112,9 @@
     .fi.on{opacity:1;transform:none;}
     @media(max-width:768px){
       .timeline-item{grid-template-columns:1fr;gap:2px;}
+      .edu .timeline-item{grid-template-columns:48px 1fr;grid-template-areas:"logo main" "logo date";gap:2px 16px;padding:20px 0;}
+      .edu .edu-logo{width:44px;height:44px;}
+      .edu .edu-date{text-align:left;padding-top:0;font-size:.82rem;}
       .course-card{grid-template-columns:1fr;}
       .contact-grid{grid-template-columns:1fr;}
       .org-logo{width:120px;height:120px}
@@ -206,29 +217,32 @@
     <div class="wrap">
       <p class="sec-label fi">Education</p>
       <h2 class="sec-title fi">Academic Background</h2>
-      <div class="timeline">
+      <div class="timeline edu">
         <div class="timeline-item fi">
-          <div class="tl-left"><div class="tl-date">Aug 2022 – Present</div><img src="Logos/Stanford-Logo.avif" alt="Stanford" class="org-logo"></div>
-          <div>
+          <img src="Logos/Stanford-Logo.avif" alt="Stanford" class="edu-logo">
+          <div class="edu-main">
             <p class="tl-role">Doctor of Philosophy in Chemical Engineering</p>
             <p class="tl-org">Stanford University</p>
             <p class="tl-desc">Ph.D Advisor: Prof. Zhenan Bao</p>
             <p class="tl-desc">Master of Science in Chemical Engineering (June 2025)</p>
           </div>
+          <div class="edu-date">Aug 2022 &ndash; Present</div>
         </div>
         <div class="timeline-item fi">
-          <div class="tl-left"><div class="tl-date">Aug 2016 – Dec 2021</div><img src="Logos/UPRM-logo.png" alt="UPRM" class="org-logo"></div>
-          <div>
+          <img src="Logos/UPRM-logo.png" alt="UPRM" class="edu-logo">
+          <div class="edu-main">
             <p class="tl-role">Bachelor of Science in Chemical Engineering, Minor in Applied Mathematics</p>
-            <p class="tl-org">University of Puerto Rico, Mayagüez Campus</p>
+            <p class="tl-org">University of Puerto Rico, Mayag&uuml;ez Campus</p>
           </div>
+          <div class="edu-date">Aug 2016 &ndash; Dec 2021</div>
         </div>
         <div class="timeline-item fi">
-          <div class="tl-left"><div class="tl-date">Spring 2018</div><img src="Logos/Cornell-Logo.png" alt="Cornell" class="org-logo"></div>
-          <div>
-            <p class="tl-role">Cornell-UPR Interuniversity Hurricane María Academic Relief Program</p>
+          <img src="Logos/Cornell-Logo.png" alt="Cornell" class="edu-logo">
+          <div class="edu-main">
+            <p class="tl-role">Cornell-UPR Interuniversity Hurricane Mar&iacute;a Academic Relief Program</p>
             <p class="tl-org">Cornell University</p>
           </div>
+          <div class="edu-date">Spring 2018</div>
         </div>
       </div>
     </div>
