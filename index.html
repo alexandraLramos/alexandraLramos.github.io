@@ -124,8 +124,9 @@
     .hero-btns{display:flex;flex-wrap:wrap;gap:10px;}
     .hero-banner{position:relative;width:100%;height:clamp(300px,42vw,500px);overflow:hidden;background:linear-gradient(135deg,#c9c2e8 0%,#a9b8e8 50%,#c2d0f0 100%);}
     #heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
-    .hero-banner-text{position:absolute;bottom:0;left:0;right:0;padding:60px 44px 44px;background:linear-gradient(to top,rgba(80,60,140,.55) 0%,transparent 100%);display:flex;align-items:flex-end;}
-    .hero-research-title{font-family:var(--font-display);font-size:clamp(1.5rem,3.8vw,2.6rem);font-weight:700;color:#ffffff;line-height:1.2;max-width:700px;text-shadow:0 2px 16px rgba(0,0,0,.3);}
+    .hero-banner-text{position:absolute;bottom:0;left:0;right:0;padding:60px 44px 18px;background:linear-gradient(to top,rgba(80,60,140,.55) 0%,transparent 100%);display:flex;align-items:flex-end;pointer-events:none;}
+    .hero-banner-text::before{content:'';position:absolute;left:0;bottom:0;width:min(80%,860px);height:100%;background:radial-gradient(ellipse at 20% 80%,rgba(58,44,118,.48) 0%,rgba(58,44,118,.32) 38%,rgba(58,44,118,0) 72%);pointer-events:none;}
+    .hero-research-title{font-family:var(--font-display);font-size:clamp(1.5rem,3.8vw,2.6rem);font-weight:700;color:#ffffff;line-height:1.2;max-width:700px;position:relative;text-shadow:0 1px 3px rgba(40,25,90,.5),0 2px 20px rgba(40,25,90,.5);}
         .about-grid{display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:start;}
     .about-body{font-size:.97rem;color:var(--text);text-align:justify;}
     .about-body p+p{margin-top:14px;}
@@ -336,210 +337,188 @@
     }
     window.addEventListener('scroll', updateNav, { passive: true });
     updateNav();
-    // ── HERO ANIMATION ──
-    // ── HERO ANIMATION ──
+    // ── HERO ANIMATION ──  (pseudo-network of chains with reversible sticker bonds)
     (function () {
       const canvas = document.getElementById('heroCanvas');
       const ctx    = canvas.getContext('2d');
+      const N = 7, SP = 8, STEPS = (N - 1) * SP, SPACING = 52;
+      const STICKY = [1, 3, 5];                                   // periodic reversible-bond beads along each chain
+      let PF, PS, SF, SS, STR_P, STR_S;                                   // bonded-bead colours derived from one base blue
+      function setPal(rgb) {
+        const m = k => rgb.map(v => Math.round(v * k)).join(',');
+        PF = `rgba(${m(1)},`; PS = `rgba(${m(0.82)},`; SF = `rgba(${m(0.92)},`; SS = `rgba(${m(0.76)},`; STR_P = `rgba(${m(0.88)},0.92)`; STR_S = `rgba(${m(0.8)},0.95)`;
+      }
+      setPal([172, 200, 252]);                                             // chosen: Powder
+      const TS = 0.4;                                            // global slow-down of all motion
+      const BIND_DIST = 30, SEEK_DIST = 120, REST = 24, BREAK_DIST = 80, LIFETIME = 800, R_REP = 21;
+      let W = 0, H = 0, par = null, gsz = null, chains = [], mainC = [], bgC = [], visible = true;
 
-      function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
-      resize();
-      window.addEventListener('resize', () => { resize(); initChains(); });
+      function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
 
-      const NODES_PER_CHAIN = 7;
-      const NODE_SPACING    = 52;
-      let chains = [];
-      let nodeCache = [];
-
-      function makeChain(W, H, tier) {
-        const angle      = Math.random() * Math.PI * 2;
-        const chainLen   = (NODES_PER_CHAIN - 1) * NODE_SPACING;
-        const speed      = tier === 'bg' ? 0.04 + Math.random() * 0.06 : 0.08 + Math.random() * 0.14;
-        const driftAngle = Math.random() * Math.PI * 2;
+      function makeChain(tier, hx, hy) {
+        const bg = tier === 'bg', drift = Math.random() * Math.PI * 2, speed = bg ? 0.04 + Math.random() * 0.06 : 0.04;
         return {
-          x: Math.random() * W, y: Math.random() * H,
-          angle, chainLen,
-          vx: Math.cos(driftAngle) * speed,
-          vy: Math.sin(driftAngle) * speed,
-          angleV: (Math.random() - 0.5) * 0.0008,
-          waves: Array.from({ length: 3 }, () => ({
-            amp:   tier === 'bg' ? 4 + Math.random() * 8 : 5 + Math.random() * 14,
-            freq:  0.4 + Math.random() * 1.4,
-            speed: 0.004 + Math.random() * 0.018,
-            phase: Math.random() * Math.PI * 2,
-          })),
+          tier, x: hx, y: hy, hx, hy, angle: Math.random() * Math.PI * 2, chainLen: (N - 1) * SPACING,
+          vx: Math.cos(drift) * speed, vy: Math.sin(drift) * speed,
+          angleV: (Math.random() - 0.5) * (bg ? 0.0008 : 0.0012),
+          waves: Array.from({ length: 3 }, () => ({ amp: bg ? 4 + Math.random() * 8 : 8 + Math.random() * 16,
+            freq: 0.4 + Math.random() * 1.4, speed: 0.006 + Math.random() * 0.022, phase: Math.random() * Math.PI * 2 })),
           tick: Math.random() * 500,
-          alpha:     tier === 'bg' ? 0.07 + Math.random() * 0.09 : 0.50 + Math.random() * 0.18,
-          nodeAlpha: tier === 'bg' ? 0.09 + Math.random() * 0.08 : 0.88,
-          lineWidth: tier === 'bg' ? 1.4 : 2.8,
-          nodeR:     tier === 'bg' ? 4 : 7,
-          tier,
-          networkPairs: [],
+          alpha: bg ? 0.07 + Math.random() * 0.09 : 0.50 + Math.random() * 0.18,
+          nodeAlpha: bg ? 0.09 + Math.random() * 0.08 : 0.88,
+          lineWidth: bg ? 1.4 : 2.8, nodeR: bg ? 4 : 7,
+          spine: Array.from({ length: STEPS + 1 }, () => ({ x: 0, y: 0 })),
+          off: Array.from({ length: N }, () => ({ x: 0, y: 0 })),         // per-bead displacement = flexibility
+          bonds: Array.from({ length: N }, () => []),                         // each bead can hold a list of bonds
+          val: Array.from({ length: N }, (_, n) => (!bg && STICKY.includes(n)) ? 2 : 0),   // sticky beads hold up to 2 bonds, one per side -> stacks are straight lines
+          gid: new Array(N).fill(0), gs: new Array(N).fill(1),
         };
+      }
+      const nodeOf = (c, n) => c.spine[n * SP];
+
+      function fill(c) {                                                   // chain geometry, computed in place once per frame
+        const px = -Math.sin(c.angle), py = Math.cos(c.angle), ca = Math.cos(c.angle), sa = Math.sin(c.angle);
+        for (let s = 0; s <= STEPS; s++) {
+          const t = s / STEPS, bx = c.x + ca * (t - 0.5) * c.chainLen, by = c.y + sa * (t - 0.5) * c.chainLen;
+          let wave = 0;
+          for (let w = 0; w < 3; w++) { const q = c.waves[w]; wave += Math.sin(t * Math.PI * q.freq * 2 + c.tick * q.speed + q.phase) * q.amp; }
+          const f = t * (N - 1), k = Math.min(Math.floor(f), N - 2), u = f - k, e = u * u * (3 - 2 * u), o0 = c.off[k], o1 = c.off[k + 1];
+          const p = c.spine[s];
+          p.x = bx + px * wave + o0.x + (o1.x - o0.x) * e; p.y = by + py * wave + o0.y + (o1.y - o0.y) * e;
+        }
       }
 
       function initChains() {
-        chains = []; nodeCache = [];
-        const W = canvas.width, H = canvas.height;
-        for (let i = 0; i < 10; i++) chains.push(makeChain(W, H, 'bg'));
-        for (let i = 0; i < 20; i++) chains.push(makeChain(W, H, 'normal'));
-
-        const normalIdx = Array.from({ length: 20 }, (_, i) => i + 10);
-        for (let i = normalIdx.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [normalIdx[i], normalIdx[j]] = [normalIdx[j], normalIdx[i]];
+        chains = [];
+        for (let i = 0; i < 10; i++) chains.push(makeChain('bg', Math.random() * W, Math.random() * H));
+        const cell = 118, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;     // loose lattice -> pseudo-network
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const x = (c - 0.25 + (r % 2) * 0.5) * cell + (Math.random() - 0.5) * cell * 0.5, y = (r - 0.25) * cell + (Math.random() - 0.5) * cell * 0.5;
+          if (Math.random() < 0.15) continue;                                  // ~15% fewer chains for a lighter, airier network
+          chains.push(makeChain('main', x, y));
         }
-        for (let p = 0; p < 5; p++) {
-          const idxA = normalIdx[p * 2], idxB = normalIdx[p * 2 + 1];
-          const nodeA = 1 + Math.floor(Math.random() * (NODES_PER_CHAIN - 2));
-          const nodeB = 1 + Math.floor(Math.random() * (NODES_PER_CHAIN - 2));
-          chains[idxA].networkPairs.push({ chainIdx: idxB, myNode: nodeA, theirNode: nodeB });
-          chains[idxB].networkPairs.push({ chainIdx: idxA, myNode: nodeB, theirNode: nodeA });
-        }
-      }
-      initChains();
-
-      function getNodeWorldPos(chain, nodeIdx) {
-        const steps        = (NODES_PER_CHAIN - 1) * 16;
-        const stepsPerNode = steps / (NODES_PER_CHAIN - 1);
-        const s = Math.min(Math.round(nodeIdx * stepsPerNode), steps);
-        const t = s / steps;
-        const perpX = -Math.sin(chain.angle), perpY = Math.cos(chain.angle);
-        const bx = chain.x + Math.cos(chain.angle) * (t - 0.5) * chain.chainLen;
-        const by = chain.y + Math.sin(chain.angle) * (t - 0.5) * chain.chainLen;
-        let wave = 0;
-        for (const w of chain.waves) wave += Math.sin(t * Math.PI * w.freq * 2 + chain.tick * w.speed + w.phase) * w.amp;
-        return { x: bx + perpX * wave, y: by + perpY * wave };
+        bgC = chains.slice(0, 10); mainC = chains.slice(10);
+        par = new Int32Array(chains.length * N); gsz = new Int32Array(chains.length * N);
+        for (let k = 0; k < 130; k++) { chains.forEach(fill); update(performance.now()); }   // quick warm-up so the mesh exists on load
       }
 
-      function getPoints(chain) {
-        const steps = (NODES_PER_CHAIN - 1) * 16;
-        const perpX = -Math.sin(chain.angle), perpY = Math.cos(chain.angle);
-        const spine = [];
-        for (let s = 0; s <= steps; s++) {
-          const t = s / steps;
-          const bx = chain.x + Math.cos(chain.angle) * (t - 0.5) * chain.chainLen;
-          const by = chain.y + Math.sin(chain.angle) * (t - 0.5) * chain.chainLen;
-          let wave = 0;
-          for (const w of chain.waves) wave += Math.sin(t * Math.PI * w.freq * 2 + chain.tick * w.speed + w.phase) * w.amp;
-          spine.push({ x: bx + perpX * wave, y: by + perpY * wave });
-        }
-        const stepsPerNode = steps / (NODES_PER_CHAIN - 1);
-        const nodes = [];
-        for (let n = 0; n < NODES_PER_CHAIN; n++) {
-          const idx = Math.min(Math.round(n * stepsPerNode), spine.length - 1);
-          nodes.push(spine[idx]);
-        }
-        return { spine, nodes };
+      function unbond(i, n, k) { const b = chains[i].bonds[n][k]; if (!b) return; const L = chains[b.c].bonds[b.n], x = L.findIndex(e => e.c === i && e.n === n); if (x >= 0) L.splice(x, 1); chains[i].bonds[n].splice(k, 1); }
+      function dirOk(c, n, p, q) {                                       // 2nd bond must leave on the opposite side of the 1st (keeps stacks linear)
+        if (!c.bonds[n].length) return true;
+        const e = c.bonds[n][0], r = nodeOf(chains[e.c], e.n), ax = r.x - p.x, ay = r.y - p.y, bx = q.x - p.x, by = q.y - p.y;
+        return (ax * bx + ay * by) / ((Math.hypot(ax, ay) || 1) * (Math.hypot(bx, by) || 1)) < -0.7;
       }
+      function find(x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }
+      function computeGroups() {                                          // connected stacks: size 2 = pair, 3+ = stack
+        const T = chains.length * N; for (let x = 0; x < T; x++) { par[x] = x; gsz[x] = 0; }
+        for (let i = 0; i < chains.length; i++) for (let n = 0; n < N; n++) for (const b of chains[i].bonds[n]) if (b.c > i) { const a = find(i * N + n), d = find(b.c * N + b.n); if (a !== d) par[a] = d; }
+        for (let x = 0; x < T; x++) gsz[find(x)]++;
+        for (let i = 0; i < chains.length; i++) for (let n = 0; n < N; n++) { const r = find(i * N + n), c = chains[i]; c.gid[n] = r; c.gs[n] = c.bonds[n].length ? gsz[r] : 1; }
+      }
+      const free = (c, n) => c.bonds[n].length < c.val[n];
+      const linked = (i, n, j, m) => chains[i].bonds[n].some(b => b.c === j && b.n === m);
+      function nudge(i, j, ux, uy, f) { const a = chains[i], b = chains[j]; f *= TS; a.vx += ux * f; a.vy += uy * f; b.vx -= ux * f; b.vy -= uy * f; }
 
-      function isNetworkNode(chain, ni) { return chain.networkPairs.some(p => p.myNode === ni); }
-
-      function drawChain(chain, chainIdx) {
-        const { spine, nodes } = getPoints(chain);
-        nodeCache[chainIdx] = nodes;
-
-        ctx.beginPath();
-        ctx.moveTo(spine[0].x, spine[0].y);
-        for (let i = 1; i < spine.length - 1; i++) {
-          const mx = (spine[i].x + spine[i+1].x) / 2;
-          const my = (spine[i].y + spine[i+1].y) / 2;
-          ctx.quadraticCurveTo(spine[i].x, spine[i].y, mx, my);
+      function update(now) {
+        computeGroups();
+        // 1. bonds are short elastic strings with a rest length: they hold beads apart, not on top of each other
+        for (let i = 0; i < chains.length; i++) for (let n = 0; n < N; n++) {
+          const L = chains[i].bonds[n];
+          for (let k = L.length - 1; k >= 0; k--) {
+            const b = L[k]; if (b.c < i) continue;
+            const p = nodeOf(chains[i], n), q = nodeOf(chains[b.c], b.n), dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+            if (d > BREAK_DIST || Math.random() < 1 / LIFETIME) { unbond(i, n, k); continue; }
+            nudge(i, b.c, dx / d, dy / d, (d - REST) * 0.0035);
+          }
         }
-        ctx.lineTo(spine[spine.length-1].x, spine[spine.length-1].y);
-        ctx.strokeStyle = `rgba(130,118,200,${chain.alpha})`;
-        ctx.lineWidth = chain.lineWidth;
-        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-        ctx.stroke();
-
-        nodes.forEach((n, ni) => {
-          const isNet = isNetworkNode(chain, ni);
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, chain.nodeR, 0, Math.PI * 2);
-          ctx.fillStyle   = isNet ? `rgba(180,210,255,${chain.nodeAlpha})` : `rgba(100,130,210,${chain.nodeAlpha})`;
-          ctx.fill();
-          ctx.strokeStyle = isNet ? `rgba(100,160,230,${chain.nodeAlpha * 0.7})` : `rgba(80,108,188,${chain.nodeAlpha * 0.5})`;
-          ctx.lineWidth   = isNet ? 1.6 : 1;
-          ctx.stroke();
-        });
-      }
-
-      function applyAttractionAndDrawBridges() {
-        const seen = new Set();
-        const ATTRACT_STR  = 0.018;
-        const EQUILIB_DIST = 18;
-        const MAX_DIST     = 280;
-
-        chains.forEach((chain, i) => {
-          if (!chain.networkPairs.length) return;
-          chain.networkPairs.forEach(pair => {
-            const j   = pair.chainIdx;
-            const key = [Math.min(i,j), Math.max(i,j), pair.myNode, pair.theirNode].join('-');
-            const pA  = getNodeWorldPos(chain, pair.myNode);
-            const pB  = getNodeWorldPos(chains[j], pair.theirNode);
-            const dx  = pB.x - pA.x, dy = pB.y - pA.y;
-            const dist = Math.sqrt(dx*dx + dy*dy);
-
-            if (dist > EQUILIB_DIST && dist < MAX_DIST) {
-              const force = ATTRACT_STR * Math.min(1, (dist - EQUILIB_DIST) / 120);
-              const fx = (dx / dist) * force, fy = (dy / dist) * force;
-              chain.vx += fx; chain.vy += fy;
-              chains[j].vx -= fx; chains[j].vy -= fy;
-            }
-
-            if (seen.has(key)) return;
-            seen.add(key);
-            const lineAlpha = Math.max(0, 0.6 * (1 - dist / MAX_DIST));
-            if (lineAlpha > 0.02) {
-              ctx.save();
-              ctx.setLineDash([4, 6]);
-              ctx.beginPath();
-              ctx.moveTo(pA.x, pA.y);
-              ctx.lineTo(pB.x, pB.y);
-              ctx.strokeStyle = `rgba(140,180,240,${lineAlpha})`;
-              ctx.lineWidth = 1.4;
-              ctx.stroke();
-              ctx.restore();
-            }
-          });
-        });
-      }
-
-      function draw() {
-        const W = canvas.width, H = canvas.height;
-        ctx.clearRect(0, 0, W, H);
-
-        const bg = ctx.createLinearGradient(0, 0, W, H);
-        bg.addColorStop(0,   '#c9c2e8');
-        bg.addColorStop(0.5, '#a9b8e8');
-        bg.addColorStop(1,   '#c2d0f0');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        applyAttractionAndDrawBridges();
-
+        // 2. free sticky beads look for partners (spatial hash, no all-pairs scan)
+        const cs = SEEK_DIST, grid = new Map();
+        for (let i = 0; i < mainC.length; i++) { const c = mainC[i]; for (let s = 0; s < 3; s++) { const n = STICKY[s]; if (!free(c, n)) continue;
+          const p = nodeOf(c, n), key = Math.floor(p.x / cs) * 4096 + Math.floor(p.y / cs); let a = grid.get(key); if (!a) grid.set(key, a = []); a.push(i * N + n); } }
+        grid.forEach(list => { for (const id of list) {
+          const i = id / N | 0, n = id % N, ci = chains[10 + i]; if (!free(ci, n)) continue;
+          const p = nodeOf(ci, n), gx = Math.floor(p.x / cs), gy = Math.floor(p.y / cs);
+          for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) { const l2 = grid.get((gx + ox) * 4096 + gy + oy); if (!l2) continue;
+            for (const id2 of l2) { const j = id2 / N | 0, m = id2 % N; if (j <= i) continue; const cj = chains[10 + j]; if (!free(cj, m) || !free(ci, n) || linked(10 + i, n, 10 + j, m)) continue;
+              const q = nodeOf(cj, m), dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+              if (d > SEEK_DIST) continue;
+              if (!dirOk(ci, n, p, q) || !dirOk(cj, m, q, p) || ci.gid[n] === cj.gid[m]) continue;     // keep stacks straight; no rings
+              if (d < BIND_DIST) { if (Math.random() < 0.03) { ci.bonds[n].push({ c: 10 + j, n: m }); cj.bonds[m].push({ c: 10 + i, n }); }
+              } else nudge(10 + i, 10 + j, dx / d, dy / d, 0.0016 * (1 - d / SEEK_DIST)); } }
+        } });
+        // 3. soft repulsion: beads of different chains never pile up
+        const rg = new Map(), rc = R_REP;
+        for (let i = 0; i < mainC.length; i++) for (let n = 0; n < N; n++) { const p = nodeOf(mainC[i], n), key = Math.floor(p.x / rc) * 4096 + Math.floor(p.y / rc); let a = rg.get(key); if (!a) rg.set(key, a = []); a.push(i * N + n); }
+        rg.forEach((list, key) => { const gx = Math.floor(key / 4096), gy = key % 4096;
+          for (const id of list) { const i = id / N | 0, n = id % N, p = nodeOf(mainC[i], n);
+            for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) { const l2 = rg.get((gx + ox) * 4096 + gy + oy); if (!l2) continue;
+              for (const id2 of l2) { if (id2 <= id) continue; const j = id2 / N | 0, m = id2 % N; if (j === i) continue;
+                const q = nodeOf(mainC[j], m), dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+                if (d >= R_REP || d === 0) continue;
+                const f = (R_REP - d) / R_REP * 1.6 * TS * 1.6, ux = dx / d, uy = dy / d, a = mainC[i].off[n], b = mainC[j].off[m];
+                a.x -= ux * f; a.y -= uy * f; b.x += ux * f; b.y += uy * f; nudge(10 + i, 10 + j, -ux, -uy, 0.004 * f); } } } });
+        // 4. per-bead flexibility: bonded beads lean toward their rest distance, free beads relax and jiggle
+        chains.forEach((c, i) => { for (let n = 0; n < N; n++) { const o = c.off[n], L = c.bonds[n];
+          for (const b of L) { const p = nodeOf(c, n), q = nodeOf(chains[b.c], b.n), dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, err = d - REST;
+            o.x += dx / d * err * 0.04 * TS / Math.sqrt(L.length); o.y += dy / d * err * 0.04 * TS / Math.sqrt(L.length); }
+          if (L.length === 2) { const p = nodeOf(c, n), a = nodeOf(chains[L[0].c], L[0].n), z = nodeOf(chains[L[1].c], L[1].n);
+            o.x += ((a.x + z.x) / 2 - p.x) * 0.05 * TS; o.y += ((a.y + z.y) / 2 - p.y) * 0.05 * TS; }
+          o.x = o.x * 0.985 + (Math.random() - 0.5) * 0.7 * TS; o.y = o.y * 0.985 + (Math.random() - 0.5) * 0.7 * TS;
+          const m = Math.hypot(o.x, o.y); if (m > 46) { o.x *= 46 / m; o.y *= 46 / m; } } });
+        // 5. chain motion (original drift, tethered so the mesh holds together)
         const margin = 180;
-        chains.forEach((chain, i) => {
-          chain.tick++;
-          chain.angle += chain.angleV;
-          chain.x += chain.vx; chain.y += chain.vy;
-          chain.vx += (Math.random() - 0.5) * 0.003;
-          chain.vy += (Math.random() - 0.5) * 0.003;
-          const maxSpd = chain.tier === 'bg' ? 0.12 : (chain.networkPairs.length ? 0.5 : 0.26);
-          const spd = Math.sqrt(chain.vx*chain.vx + chain.vy*chain.vy);
-          if (spd > maxSpd) { chain.vx *= maxSpd/spd; chain.vy *= maxSpd/spd; }
-          if (chain.x < -margin) chain.x = W + margin;
-          if (chain.x > W+margin) chain.x = -margin;
-          if (chain.y < -margin) chain.y = H + margin;
-          if (chain.y > H+margin) chain.y = -margin;
-          drawChain(chain, i);
+        chains.forEach(c => {
+          c.tick += TS; c.angle += c.angleV * TS; c.x += c.vx * TS; c.y += c.vy * TS;
+          c.vx += ((Math.random() - 0.5) * 0.004 + (c.hx - c.x) * 0.00022) * TS; c.vy += ((Math.random() - 0.5) * 0.004 + (c.hy - c.y) * 0.00022) * TS;
+          c.vx *= 0.992; c.vy *= 0.992;
+          const mx = c.tier === 'bg' ? 0.12 : 0.22, sp = Math.hypot(c.vx, c.vy); if (sp > mx) { c.vx *= mx / sp; c.vy *= mx / sp; }
+          if (c.tier === 'bg') { if (c.x < -margin) c.x = W + margin; if (c.x > W + margin) c.x = -margin; if (c.y < -margin) c.y = H + margin; if (c.y > H + margin) c.y = -margin; }
         });
-
-        applyAttractionAndDrawBridges();
-        requestAnimationFrame(draw);
       }
 
-      draw();
+      function drawChain(c) {
+        const sp = c.spine;
+        ctx.lineWidth = c.lineWidth; ctx.lineJoin = ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(sp[0].x, sp[0].y);
+        for (let i = 1; i < sp.length - 1; i++) ctx.quadraticCurveTo(sp[i].x, sp[i].y, (sp[i].x + sp[i + 1].x) / 2, (sp[i].y + sp[i + 1].y) / 2);
+        ctx.lineTo(sp[sp.length - 1].x, sp[sp.length - 1].y);
+        ctx.strokeStyle = `rgba(130,118,200,${c.alpha})`; ctx.stroke();
+        for (let ni = 0; ni < N; ni++) {
+          const p = sp[ni * SP], isNet = c.bonds[ni].length > 0, pink = c.gs[ni] >= 3;     // bonded = pale: pair = blue, stack of 3+ = a shade deeper blue
+          ctx.beginPath(); ctx.arc(p.x, p.y, c.nodeR, 0, 6.2832);
+          ctx.fillStyle   = isNet ? (pink ? `${SF}${c.nodeAlpha})` : `${PF}${c.nodeAlpha})`) : `rgba(100,130,210,${c.nodeAlpha})`; ctx.fill();
+          ctx.strokeStyle = isNet ? (pink ? `${SS}${c.nodeAlpha * 0.9})` : `${PS}${c.nodeAlpha * 0.8})`) : `rgba(80,108,188,${c.nodeAlpha * 0.5})`; ctx.lineWidth = isNet ? 1.6 : 1; ctx.stroke();
+        }
+      }
+
+      function drawBonds(now) {                                           // mini strings between bonded beads
+        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        for (let pass = 0; pass < 2; pass++) {                              // pass 0: pairs (blue), pass 1: stacks of 3+ (deeper blue)
+          ctx.strokeStyle = pass ? STR_S : STR_P; ctx.beginPath();
+          for (let i = 0; i < chains.length; i++) for (let n = 0; n < N; n++) { const L = chains[i].bonds[n];
+            for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.c < i) continue;
+              if ((chains[i].gs[n] >= 3 ? 1 : 0) !== pass) continue;
+              const p = nodeOf(chains[i], n), q = nodeOf(chains[b.c], b.n), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+              const sag = Math.sin(now * 0.0025 + i * 1.7 + n) * 3 * Math.max(0, 1 - Math.abs(d - REST) / 30);
+              ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(mx - dy / d * sag, my + dx / d * sag, q.x, q.y); } }
+          ctx.stroke();
+        }
+      }
+
+      let bgGrad = null;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (!visible) return;
+        if (!bgGrad || bgGrad.w !== W || bgGrad.h !== H) { const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#c9c2e8'); g.addColorStop(0.5, '#a9b8e8'); g.addColorStop(1, '#c2d0f0'); bgGrad = { g, w: W, h: H }; }
+        chains.forEach(fill); update(now);
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = bgGrad.g; ctx.fillRect(0, 0, W, H);
+        bgC.forEach(drawChain); drawBonds(now); mainC.forEach(drawChain);
+      }
+
+      resize(); initChains();
+      let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); initChains(); }, 150); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);   // idle when scrolled away
+      requestAnimationFrame(frame);
     })();
             </script>
 
