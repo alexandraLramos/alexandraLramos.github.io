@@ -629,6 +629,12 @@ page-wrap
       margin-top: 4px;
       font-style: italic;
     }
+    /* awards: plain rows + dropdown */
+    .aw-list{list-style:none;margin:0;padding:0;}
+    .aw-list li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);}
+    .aw-n{font-size:.95rem;font-weight:500;line-height:1.4;color:var(--text);}
+    .aw-n small{display:block;font-size:.84rem;font-weight:400;color:var(--muted);}
+    .aw-y{flex:none;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;}
   </style>
 </head>
 <body>
@@ -827,6 +833,18 @@ page-wrap
 
 
     </div>
+
+    <section id="research-awards" class="fi" style="padding:56px 0 0;border:none;">
+      <h2 class="sec-title" style="margin-bottom:12px;">Research Awards</h2>
+      <ul class="aw-list">
+        <li><span class="aw-n">Outstanding Poster Award<small>Gordon Research Conference, Polymer Physics</small></span><span class="aw-y">2026</span></li>
+        <li><span class="aw-n">3rd Place Poster Award<small>International Conference of Self-Healing Materials</small></span><span class="aw-y">2026</span></li>
+        <li><span class="aw-n">Stanford Bio-X Travel Award</span><span class="aw-y">2026</span></li>
+        <li><span class="aw-n">1st Place Poster<small>International Stimuli Responsive Materials Conference</small></span><span class="aw-y">2024</span></li>
+        <li><span class="aw-n">1st Place Poster<small>Stanford Polymer Collective Poster Symposium</small></span><span class="aw-y">2024</span></li>
+        <li><span class="aw-n">1st Place Undergraduate Poster<small>AIChE Annual Student Conference</small></span><span class="aw-y">2021</span></li>
+      </ul>
+    </section>
   </div>
 </div>
 

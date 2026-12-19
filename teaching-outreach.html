@@ -132,32 +132,30 @@
   </style>
 <style>
  /* Teaching + Outreach (portfolio style) */
- .t-award{display:flex;align-items:center;gap:10px;color:var(--accent-dark);font-weight:500;font-size:1.02rem;margin:0 0 26px;}
- .t-award svg{flex:none}
- .t-feature,.t-row{border-top:1px solid var(--border);padding:34px 0;}
- .t-feature{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start;}
- .t-row{padding-bottom:6px}
- .t-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
- .t-box{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--accent-dark);background:var(--accent-light);border:1px solid #c4b8ef;padding:4px 11px;border-radius:7px;}
- .t-role{font-style:normal;font-size:.95rem;font-weight:500;color:var(--accent-dark);text-transform:none;letter-spacing:0;}
- .t-title{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:14px;}
- .t-title-sm{font-size:clamp(1.2rem,2.2vw,1.4rem);}
- .t-desc{font-size:1rem;color:var(--muted);line-height:1.7;max-width:60ch;}
- .t-link{margin-top:18px;background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;gap:8px;align-items:center;}
- .t-link span{font-size:.85rem}.t-link:hover{opacity:.7}
- .t-thumb{display:block;}
- .t-img{display:block;position:relative;aspect-ratio:2000/990;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 28px rgba(80,60,140,.12);}
- .t-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
- .t-play{z-index:2;position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:rgba(44,32,92,.88);display:grid;place-items:center;transition:transform .18s;}
- .t-thumb:hover .t-play{transform:scale(1.08)}
+ #teaching .sec-title,#outreach .sec-title{text-align:center;margin-bottom:12px;}
+ .t-award,.o-awards{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;font-size:.98rem;font-weight:500;color:var(--accent-dark);}
+ .t-award{align-items:center;gap:9px;margin:0 0 20px;}
+ .t-award svg,.o-awards svg{flex:none;width:19px;height:19px;}
+ .o-awards{margin:0 0 34px;}
+ .o-awards span{display:inline-flex;gap:8px;align-items:center;}
+ .o-awards b{font-weight:500;}
+ .t-row{padding:44px 0;text-align:center;}
+ .t-row + .t-row{border-top:1px solid var(--border);}
+ .t-text{max-width:660px;margin:0 auto;}
+ .t-kicker{font-size:.95rem;color:var(--muted);margin-bottom:8px;}
+ .t-kicker b{font-weight:600;color:var(--accent-dark);margin-right:6px;}
+ .t-title{font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:600;line-height:1.25;letter-spacing:-.015em;text-wrap:balance;margin-bottom:14px;}
+ .t-desc{font-size:1rem;color:var(--muted);line-height:1.7;text-wrap:pretty;}
+ .t-thumb{display:block;max-width:560px;margin:28px auto 0;}
+ .t-img{display:block;position:relative;aspect-ratio:2000/990;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);}
+ .t-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+ .t-play{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:rgba(44,32,92,.88);display:grid;place-items:center;transition:transform .18s;}
+ .t-thumb:hover .t-play{transform:scale(1.08);}
  .t-cap{display:block;margin-top:12px;color:var(--accent-dark);font-weight:500;font-size:.98rem;}
- @media(max-width:768px){.t-feature{grid-template-columns:1fr;gap:26px;padding:26px 0}.t-row{padding-top:26px}}
-
- .t-kicker{margin-bottom:10px;}
- .o-awards{display:flex;flex-wrap:wrap;gap:10px 30px;margin:-18px 0 34px;}
- .o-awards span{display:inline-flex;gap:9px;align-items:center;color:var(--accent-dark);font-weight:500;font-size:1rem;}
- .o-awards span svg{flex:none}
- .o-awards b{font-weight:600;letter-spacing:.06em;font-size:.8rem;color:var(--accent);}
+ .t-link{margin-top:22px;min-height:44px;padding:0 20px;background:none;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.95rem;font-weight:500;color:var(--text);cursor:pointer;transition:border-color .18s;}
+ .t-link:hover{border-color:var(--text);}
+ .community-card{background:var(--surface);}
+ @media(max-width:768px){.t-row{padding:32px 0;}.t-award{display:block;text-align:center;text-wrap:balance;}.t-award svg{display:inline-block;vertical-align:-4px;margin-right:8px;}}
 </style>
 </head>
 <body>
@@ -185,16 +183,14 @@
   <!-- Teaching Section -->
   <section id="teaching" style="padding-top:calc(var(--nav-h) + 48px);padding-bottom:28px;">
     <div class="wrap">
-      <h2 class="sec-title fi" style="margin-bottom:14px;">Teaching Experience</h2>
+      <h2 class="sec-title fi">Teaching Experience</h2>
       <p class="t-award fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8"/></svg>2026 Centennial Teaching Assistant Award for Engineering</p>
 
-      <div class="t-feature fi">
+      <div class="t-row fi">
         <div class="t-text">
-          <p class="t-kicker"><span class="t-box">CHEMENG 447</span><em class="t-role">Course Developer</em></p>
+          <p class="t-kicker"><b>CHEMENG 447</b> Course Developer</p>
           <h3 class="t-title">Micro and Nano Processing Technologies for Medical Electronics</h3>
           <p class="t-desc">I co-developed this course and its syllabus with Prof. Zhenan Bao for 40+ students. I built lecture slide banks, conducted literature reviews, and brought in invited industry lecturers, including from Solventum (previously 3M Healthcare). I also taught students in an invited lecture on novel techniques through which materials unlock new features for bioelectronic applications.</p>
-          <button class="t-link" onclick="openModal('modal-course1')"><span>&#9656;</span>Behind the syllabus</button>
-        </div>
         <a class="t-thumb" href="https://youtu.be/iw_uyJS9It8" target="_blank" rel="noopener">
           <span class="t-img">
             <img src="WebsitePics/Lecture_CHEMENG447.webp" alt="Slide from my lecture on material selection for medical devices">
@@ -202,14 +198,16 @@
           </span>
           <span class="t-cap">Watch my lecture on material selection for medical devices <b>&nearr;</b></span>
         </a>
+          <button class="t-link" onclick="openModal('modal-course1')">Behind the syllabus</button>
+        </div>
       </div>
 
       <div class="t-row fi">
         <div class="t-text">
-          <p class="t-kicker"><span class="t-box">CHEMENG 440</span><em class="t-role">Teaching Assistant</em></p>
-          <h3 class="t-title t-title-sm">Micro- and Nanoscale Fabrication Engineering</h3>
+          <p class="t-kicker"><b>CHEMENG 440</b> Teaching Assistant</p>
+          <h3 class="t-title">Micro- and Nanoscale Fabrication Engineering</h3>
           <p class="t-desc">I led review sessions, held office hours, and graded assignments and exams for 30+ graduate and advanced undergraduate students in Prof. Zhenan Bao&rsquo;s course.</p>
-          <button class="t-link" onclick="openModal('modal-course2')"><span>&#9656;</span>Behind the syllabus</button>
+          <button class="t-link" onclick="openModal('modal-course2')">Behind the syllabus</button>
         </div>
       </div>
     </div>

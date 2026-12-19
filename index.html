@@ -79,20 +79,21 @@
     .btn-outline:hover{border-color:var(--text);background:var(--hover);}
     .btn-accent{background:var(--accent);color:#fff;}
     .btn-accent:hover{background:var(--accent-dark);}
-    /* Option D honors layout */
-    .honors-split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
-    .honors-col-title{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
-    .fellow-card{background:var(--accent-light);border:0.5px solid #c4b8ef;border-radius:10px;padding:13px 15px;margin-bottom:8px;}
-    .fellow-card:last-child{margin-bottom:0;}
-    .fellow-year{font-size:.72rem;color:var(--accent-dark);font-weight:500;margin-bottom:3px;}
-    .fellow-name{font-size:.88rem;font-weight:500;color:var(--text);line-height:1.35;margin-bottom:2px;}
-    .fellow-org{font-size:.78rem;color:var(--muted);}
-    .honor-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:0.5px solid var(--border);}
-    .honor-row:last-child{border-bottom:none;}
-    .honor-yr{font-size:.75rem;color:var(--accent);font-weight:500;min-width:42px;flex-shrink:0;}
-    .honor-nm{font-size:.84rem;color:var(--text);line-height:1.4;}
-    .trophy{font-size:.72rem;}
-    @media(max-width:768px){.honors-split{grid-template-columns:1fr;}}
+    /* awards: plain rows + dropdown */
+    .aw-list{list-style:none;margin:0;padding:0;}
+    .aw-list li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);}
+    .aw-n{font-size:.95rem;font-weight:500;line-height:1.4;color:var(--text);}
+    .aw-n small{display:block;font-size:.84rem;font-weight:400;color:var(--muted);}
+    .aw-y{flex:none;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+    .aw-more summary{display:flex;align-items:center;gap:9px;min-height:48px;margin-top:8px;cursor:pointer;list-style:none;font-size:.95rem;font-weight:500;color:var(--accent-dark);}
+    .aw-more summary::-webkit-details-marker{display:none;}
+    .aw-more summary span{font-size:.8rem;font-weight:400;color:var(--muted);}
+    .aw-more summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;}
+    .aw-more[open] summary::after{transform:translateY(2px) rotate(-135deg);}
+    .aw-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+    .aw-h{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:30px 0 4px;}
+    .aw-in .aw-list li{padding:9px 0;}
+    .aw-in .aw-n{font-weight:400;}
     .c-link{display:flex;align-items:center;gap:11px;font-size:.88rem;transition:color .18s;}
     .c-link:hover{color:var(--accent);}
     .c-icon{width:34px;height:34px;border-radius:7px;background:var(--hover);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;transition:background .18s;}
@@ -253,56 +254,44 @@
   <section id="honors">
     <div class="wrap">
       <p class="sec-label fi">Recognition</p>
-      <h2 class="sec-title fi">Honors &amp; Awards</h2>
-      <div class="honors-split fi">
-        <!-- LEFT: Fellowships -->
-        <div class="honors-left">
-          <p class="honors-col-title">Fellowships</p>
-          <div class="fellow-card">
-            <div class="fellow-year">2025</div>
-            <div class="fellow-name">Diversifying Academia, Recruiting Excellence (DARE) Fellowship</div>
-            <div class="fellow-org">Stanford University</div>
+      <h2 class="sec-title fi" style="margin-bottom:18px;">Fellowships</h2>
+      <div class="fi">
+        <ul class="aw-list">
+          <li><span class="aw-n">Diversifying Academia, Recruiting Excellence (DARE) Fellowship<small>Stanford University</small></span><span class="aw-y">2025</span></li>
+          <li><span class="aw-n">NSF Graduate Research Fellowship (NSF-GRFP)<small>National Science Foundation</small></span><span class="aw-y">2022</span></li>
+          <li><span class="aw-n">Stanford Graduate Fellowship<small>Robert &amp; Marvel Kirby Fellow, Stanford University</small></span><span class="aw-y">2022</span></li>
+          <li><span class="aw-n">Enhancing Diversity in Graduate Education (EDGE) Fellowship<small>Stanford University</small></span><span class="aw-y">2022</span></li>
+          <li><span class="aw-n">GEM Fellowship<small>3M Company Fellow</small></span><span class="aw-y">2021</span></li>
+        </ul>
+        <details class="aw-more">
+          <summary>More honors &amp; awards <span>14</span></summary>
+          <div class="aw-in">
+          <h3 class="aw-h">Research</h3>
+          <ul class="aw-list">
+            <li><span class="aw-n">Outstanding Poster Award<small>Gordon Research Conference, Polymer Physics</small></span><span class="aw-y">2026</span></li>
+            <li><span class="aw-n">3rd Place Poster Award<small>International Conference of Self-Healing Materials</small></span><span class="aw-y">2026</span></li>
+            <li><span class="aw-n">Stanford Bio-X Travel Award</span><span class="aw-y">2026</span></li>
+            <li><span class="aw-n">1st Place Poster<small>International Stimuli Responsive Materials Conference</small></span><span class="aw-y">2024</span></li>
+            <li><span class="aw-n">1st Place Poster<small>Stanford Polymer Collective Poster Symposium</small></span><span class="aw-y">2024</span></li>
+            <li><span class="aw-n">1st Place Undergraduate Poster<small>AIChE Annual Student Conference</small></span><span class="aw-y">2021</span></li>
+          </ul>
+          <h3 class="aw-h">Teaching &amp; Service</h3>
+          <ul class="aw-list">
+            <li><span class="aw-n">Centennial Teaching Assistant Award for Engineering</span><span class="aw-y">2026</span></li>
+            <li><span class="aw-n">Stanford Community Impact Award</span><span class="aw-y">2025</span></li>
+            <li><span class="aw-n">Chemical Engineering Service Award<small>Stanford</small></span><span class="aw-y">2024</span></li>
+            <li><span class="aw-n">Dean's GSAC JEDI Conference Travel Funding Award<small>Stanford</small></span><span class="aw-y">2024</span></li>
+          </ul>
+          <h3 class="aw-h">Academic</h3>
+          <ul class="aw-list">
+            <li><span class="aw-n">Magna Cum Laude<small>UPRM</small></span><span class="aw-y">2022</span></li>
+            <li><span class="aw-n">Chemical Engineering Honor Roll<small>UPRM</small></span><span class="aw-y">2018–21</span></li>
+            <li><span class="aw-n">ExxonMobil LOFT Scholarship</span><span class="aw-y">2019</span></li>
+            <li><span class="aw-n">Cornell–UPR Interuniversity Relief Scholarship</span><span class="aw-y">2018</span></li>
+          </ul>
           </div>
-          <div class="fellow-card">
-            <div class="fellow-year">2022</div>
-            <div class="fellow-name">NSF Graduate Research Fellowship (NSF-GRFP)</div>
-            <div class="fellow-org">National Science Foundation</div>
-          </div>
-          <div class="fellow-card">
-            <div class="fellow-year">2022</div>
-            <div class="fellow-name">Stanford Graduate Fellowship</div>
-            <div class="fellow-org">Stanford University Robert &amp; Marvel Kirby Fellow</div>
-          </div>
-          <div class="fellow-card">
-            <div class="fellow-year">2022</div>
-            <div class="fellow-name">Enhancing Diversity in Graduate Education (EDGE) Fellowship</div>
-            <div class="fellow-org">Stanford University</div>
-          </div>
-          <div class="fellow-card">
-            <div class="fellow-year">2021</div>
-            <div class="fellow-name">GEM Fellowship</div>
-            <div class="fellow-org">3M Company Fellow</div>
-          </div>
-        </div>
-        <!-- RIGHT: All honors -->
-        <div class="honors-right">
-          <p class="honors-col-title">All Honors &amp; Awards</p>
-          <div class="honor-row"><span class="honor-yr">2026</span><span class="honor-nm">Outstanding Poster Award — Gordon Research Conference - Polymer Physics <span class="trophy">🏆</span></span></div>
-          <div class="honor-row"><span class="honor-yr">2026</span><span class="honor-nm">3rd Place Poster Award — International Conference of Self-Healing Materials <span class="trophy">🏆</span></span></div>
-          <div class="honor-row"><span class="honor-yr">2026</span><span class="honor-nm">Centennial Teaching Assistant Award for Engineering</span></div>
-          <div class="honor-row"><span class="honor-yr">2026</span><span class="honor-nm">Stanford Bio-X Travel Award</span></div>
-          <div class="honor-row"><span class="honor-yr">2025</span><span class="honor-nm">Stanford Community Impact Award</span></div>
-          <div class="honor-row"><span class="honor-yr">2024</span><span class="honor-nm">1st Place Poster — International Stimuli Responsive Materials Conference <span class="trophy">🏆</span></span></div>
-          <div class="honor-row"><span class="honor-yr">2024</span><span class="honor-nm">Chemical Engineering Service Award, Stanford</span></div>
-          <div class="honor-row"><span class="honor-yr">2024</span><span class="honor-nm">Dean's GSAC JEDI Conference Travel Funding Award, Stanford</span></div>
-          <div class="honor-row"><span class="honor-yr">2024</span><span class="honor-nm">1st Place Poster — Stanford Polymer Collective Poster Symposium <span class="trophy">🏆</span></span></div>
-          <div class="honor-row"><span class="honor-yr">2022</span><span class="honor-nm">Magna Cum Laude, UPRM</span></div>
-          <div class="honor-row"><span class="honor-yr">2018–21</span><span class="honor-nm">Chemical Engineering Honor Roll, UPRM</span></div>
-          <div class="honor-row"><span class="honor-yr">2021</span><span class="honor-nm">1st Place Undergraduate Poster — AIChE Annual Student Conference <span class="trophy">🏆</span></span></div>
-          <div class="honor-row"><span class="honor-yr">2019</span><span class="honor-nm">ExxonMobil LOFT Scholarship</span></div>
-          <div class="honor-row"><span class="honor-yr">2018</span><span class="honor-nm">Cornell–UPR Interuniversity Relief Scholarship</span></div>
-        </body>
-        </div>
+        </details>
+      </div>
     </div>
   </section>
 
