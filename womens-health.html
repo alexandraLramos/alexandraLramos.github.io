@@ -61,62 +61,6 @@
 
     
     /* ── Women's Health ── */
-    .wh-hero{padding-top:calc(var(--nav-h) + 72px);padding-bottom:40px;}
-    .wh-list{padding-top:0;border-top:none!important;}
-    .wh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.73rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);}
-    .wh-kicker::before{content:"";width:24px;height:1.5px;background:var(--accent);border-radius:2px;}
-    .wh-title{font-size:clamp(2rem,4.6vw,3rem);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:18px 0 22px;max-width:none;}
-    .wh-title em{font-style:italic;font-weight:400;color:var(--accent);}
-    .wh-lede{font-size:1.06rem;color:var(--muted);max-width:56ch;line-height:1.75;}
-    .wh-stats{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap;}
-    .wh-stat b{display:block;font-size:1.6rem;font-weight:600;letter-spacing:-.02em;color:var(--text);}
-    .wh-stat span{font-size:.8rem;color:var(--muted);}
-    .wh-projects{display:flex;flex-direction:column;gap:20px;}
-    .wh-card{display:grid;grid-template-columns:280px 1fr;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:box-shadow .25s,transform .25s;}
-    .wh-card:hover{box-shadow:0 10px 36px rgba(91,79,184,.12);transform:translateY(-3px);}
-    .wh-art{position:relative;min-height:230px;overflow:hidden;}
-    .wh-art svg{position:absolute;inset:0;width:100%;height:100%;}
-    .wh-num{position:absolute;left:20px;bottom:14px;font-size:3rem;font-weight:300;letter-spacing:-.04em;color:rgba(255,255,255,.85);line-height:1;}
-    .art-1{background:linear-gradient(150deg,#7c6fcd 0%,#b7a9ec 55%,#f1d6e4 100%);}
-    .art-2{background:linear-gradient(150deg,#5b4fb8 0%,#8f86d9 50%,#cfe3ec 100%);}
-    .art-3{background:linear-gradient(150deg,#9a7fd1 0%,#d9b4d8 55%,#f6e7d8 100%);}
-    .wh-body{padding:30px 32px 28px;display:flex;flex-direction:column;}
-    .wh-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-    .wh-status{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;}
-    .wh-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
-    .st-live{color:#2f7a55;background:#e6f4ec;border:1px solid #bfe3cf;}
-    .st-dev{color:var(--accent-dark);background:var(--accent-light);border:1px solid #c4b8ef;}
-    .wh-name{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px;}
-    .tag-link{transition:background .15s,border-color .15s;}
-    .tag-link:hover{background:#ddd5f5;border-color:var(--accent);}
-    .wh-by{font-size:.85rem;font-weight:500;color:var(--accent-dark);margin:-2px 0 10px;}
-    .wh-desc{font-size:.92rem;color:var(--muted);line-height:1.7;margin-bottom:18px;}
-    .wh-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
-    .wh-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;}
-    .wh-quote{text-align:center;max-width:640px;margin:0 auto;}
-    .wh-quote p{font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:400;letter-spacing:-.015em;line-height:1.45;}
-    .wh-quote p em{color:var(--accent);}
-    .wh-quote small{display:block;margin-top:16px;font-size:.8rem;color:var(--muted);}
-    .wh-hero-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;}
-    .wh-face{width:100%;max-width:300px;justify-self:end;}
-    .wh-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;mix-blend-mode:multiply;}
-    .art-logo{background:radial-gradient(circle at 60% 45%,#fff 0%,#f4f1fc 55%,#e8e3f8 100%);}
-    .art-logo img{object-fit:contain;padding:22px;mix-blend-mode:normal;}
-    .art-logo .wh-num{color:rgba(91,79,184,.45);}
-    .art-flow{background:linear-gradient(160deg,#f7f5fd,#ece8f9);}
-    .art-flow svg{position:absolute;inset:0;width:100%;height:100%;padding:10px 6px;}
-    .art-flow .flow-h{display:none;}
-    .art-fig{background:#fff;border-right:1px solid var(--border);}
-    .art-fig img{object-fit:contain;padding:14px;mix-blend-mode:normal;}
-    .art-fig .wh-num{color:rgba(91,79,184,.35);}
-    .art-body img{object-fit:contain;object-position:50% 100%;padding:16px 16px 0;}
-    .art-ring svg{position:absolute;left:0;right:0;top:0;width:100%;height:calc(100% - 34px);}
-    .art-ring img{inset:auto;left:50%;top:calc(50% - 17px);transform:translate(-50%,-50%);width:auto;height:58%;padding:0;object-fit:contain;border-radius:50%;}
-    .ring-key{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:.66rem;font-weight:500;color:var(--muted);}
-    .ring-key span{display:inline-flex;align-items:center;gap:4px;}
-    .ring-key span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);}
-    .art-body{background:linear-gradient(160deg,#f1eefb,#e8e3f8);}
-    .art-body .wh-num{color:rgba(91,79,184,.55);}
     #posterDlg{border:none;padding:0;border-radius:16px;width:min(1200px,94vw);max-height:92vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);background:#fff;}
     #posterDlg::backdrop{background:rgba(17,17,30,.55);backdrop-filter:blur(4px);}
     .pd-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);}
@@ -128,7 +72,6 @@
     .pd-body img{display:block;width:100%;height:auto;}
     @media(max-width:600px){.pd-bar span{display:none}}
     .btn[aria-disabled="true"]{opacity:.5;pointer-events:none;}
-    @media(max-width:768px){.art-flow{min-height:170px!important;}.art-flow .flow{display:none;}.art-flow .flow-h{display:block;padding:10px 12px;}.wh-hero-grid{grid-template-columns:1fr;}.wh-face{max-width:200px;justify-self:start;order:-1;}.wh-card{grid-template-columns:1fr;}.wh-art{min-height:150px;}.wh-body{padding:22px 20px;}.wh-stats{gap:24px;}}
     @media(max-width:768px){
       .course-card{grid-template-columns:1fr;}
       .course-actions{flex-direction:row;flex-wrap:wrap;}
@@ -144,6 +87,31 @@
     }
     @media(max-width:480px){.community-grid{grid-template-columns:1fr;}}
       .nav-links a{white-space:nowrap;}
+    /* Women's Health */
+    .wh{padding-top:calc(var(--nav-h) + 56px);padding-bottom:88px;}
+    .wh h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:14px;}
+    .wh h2{font-size:1.4rem;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-bottom:8px;}
+    .wh p{color:var(--muted);line-height:1.7;}
+    .wh p a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;}
+    .wh .wh-intro{font-size:1.08rem;max-width:68ch;text-wrap:pretty;}
+    .wh .wh-topic{font-size:.92rem;font-weight:500;color:var(--accent-dark);margin-bottom:4px;}
+    .wh-feature{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center;background:var(--accent-light);border-radius:16px;padding:36px 40px;margin:38px 0 48px;}
+    .wh-feature p:not(.wh-topic){color:#4b5060;}
+    .wh-watch{display:block;width:100%;height:auto;}
+    .wh-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;background:none;border:0;font:inherit;font-weight:600;color:var(--accent-dark);cursor:pointer;}
+    .wh-link:hover{text-decoration:underline;text-underline-offset:4px;}
+    .wh-pair{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+    .wh-pair article{display:flex;flex-direction:column;align-items:flex-start;}
+    .wh-pic{width:100%;height:210px;margin-bottom:18px;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);}
+    .wh-pic img{width:100%;height:100%;object-fit:contain;padding:18px;}
+    .wh-pic-body img{object-fit:cover;object-position:50% 0;padding:18px 0 0;object-fit:contain;}
+    .wh-courses{margin-top:56px;padding-top:40px;border-top:1px solid var(--border);}
+    .wh-courses ul{list-style:none;}
+    .wh-courses li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);font-size:.97rem;font-weight:500;line-height:1.4;}
+    .wh-courses li:last-child{border-bottom:0;}
+    .wh-courses small{display:block;font-size:.85rem;font-weight:400;color:var(--muted);}
+    .wh-courses li>span:last-child{flex:none;max-width:38%;font-size:.88rem;font-weight:400;color:var(--muted);text-align:right;}
+    @media(max-width:768px){.wh-feature{grid-template-columns:1fr;gap:22px;padding:28px 24px;}.wh-watch{width:170px;}.wh-pair{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -169,60 +137,59 @@
   </nav>
 
   
-  <!-- Hero -->
-  <section class="wh-hero">
-    <div class="wrap wh-hero-grid">
+  <main class="wrap wh">
+    <header class="fi">
+      <h1>Women's Health</h1>
+      <p class="wh-intro">I’m a Chemical Engineering PhD candidate specializing in self-healing materials for soft electronics. At Stanford, I started taking classes outside my field and was struck by how much we still don’t know: how the environment affects pregnancy, why some periods last so long, and why the same medication can affect women and men differently. Since then, I’ve been exploring these questions through coursework and independent projects, with the goal of applying my background in materials design and bioelectronics to address unmet needs in women’s health.</p>
+    </header>
+
+    <article class="wh-feature fi">
+      <svg class="wh-watch" viewBox="0 0 240 260" role="img" aria-label="Illustration of a smartwatch showing a breathing wave and 792 nights">
+        <circle cx="120" cy="130" r="112" fill="#ded8f3"/>
+        <g transform="rotate(-11 120 130)">
+          <path d="M84 68 V30 a20 20 0 0 1 20-20 h32 a20 20 0 0 1 20 20 V68z M84 192 v38 a20 20 0 0 0 20 20 h32 a20 20 0 0 0 20-20 v-38z" fill="#a498d8"/>
+          <rect x="195" y="98" width="8" height="26" rx="4" fill="#5b4fb8"/>
+          <rect x="47" y="57" width="146" height="146" rx="38" fill="#fff" stroke="#5b4fb8" stroke-width="5"/>
+          <path d="M68 108 c9-27 24-27 34 0 s25 27 35 0 s24-27 35-4" fill="none" stroke="#7c6fcd" stroke-width="5" stroke-linecap="round"/>
+          <text x="120" y="166" text-anchor="middle" font-size="34" font-weight="600" fill="#2c205c">792</text>
+          <text x="120" y="185" text-anchor="middle" font-size="15" fill="#5b4fb8">nights</text>
+        </g>
+      </svg>
       <div>
-        <span class="wh-kicker fi">Women's Health</span>
-        <h1 class="wh-title fi">Women's Health Projects</h1>
-        <p class="wh-lede fi">Independent projects applying data analysis, wearable sensing and drug-safety data to women's health: sex differences in adverse drug reactions, physiological changes during pregnancy, and the menstrual cycle.</p>
+        <p class="wh-topic">Maternal health, Stanford BIOS 237</p>
+        <h2>Breathing Through Pregnancy</h2>
+        <p>Naomi Hassan Kahtan Alyafei and I analyzed 792 nights of Apple Watch data from one participant. Her respiratory rate rose by 2.6 breaths per minute during pregnancy and returned to baseline after delivery.</p>
+        <button type="button" class="wh-link" id="openPoster">View research poster</button>
       </div>
+    </article>
+
+    <div class="wh-pair">
+      <article class="fi">
+        <div class="wh-pic"><img src="WebsitePics/WH_Face.webp?v=2" alt="Invisible Woman logo, a woman's face in profile, drawn by Alexandra"></div>
+        <p class="wh-topic">Medication safety</p>
+        <h2>Invisible Woman</h2>
+        <p>Which side effects are reported more often for women? Milenia Rojas and I built a tool at the Claude Code AI Hackathon to explore differences by sex in FDA adverse event reports, using <a href="https://doi.org/10.1016/j.patter.2020.100108" target="_blank" rel="noopener">AwareDX</a>.</p>
+        <a class="wh-link" href="https://invisiblewomen.vercel.app" target="_blank" rel="noopener">Explore the project</a>
+      </article>
+      <article class="fi">
+        <div class="wh-pic wh-pic-body"><img src="WebsitePics/WH_Body.webp" alt="Illustration of a woman's body with the brain, thyroid and uterus, drawn by Alexandra"></div>
+        <p class="wh-topic">Reproductive physiology</p>
+        <h2>Inside the Cycle</h2>
+        <p>An interactive guide I made for engineers. Follow the ovaries, uterus and hormones day by day, then see what changes with a hormonal IUD or pregnancy.</p>
+        <a class="wh-link" href="cycle.html">Explore the cycle</a>
+      </article>
     </div>
-  </section>
 
-  <!-- Projects -->
-  <section id="projects" class="wh-list">
-    <div class="wrap">
-      <div class="wh-projects">
-
-        <article class="wh-card fi">
-          <div class="wh-art art-logo"><img src="WebsitePics/WH_Face.webp?v=2" alt="Invisible Woman logo, drawn by Alexandra" /><span class="wh-num">01</span></div>
-          <div class="wh-body">
-            <div class="wh-meta"><span class="wh-status st-live">Live</span><span class="tag">Claude Code AI Hackathon · November 2026</span></div>
-            <h3 class="wh-name">Invisible Woman</h3>
-            <p class="wh-by">Alexandra L. Ramos Figueroa &amp; Milenia Rojas</p>
-            <p class="wh-desc">Built at the Claude Code AI Hackathon. Most drug trials averaged women and men together, so Invisible Woman breaks the data back out by sex: a sex-specific re-analysis of FDA adverse-event reports using the AwareDX machine-learning model (Columbia, <i>Patterns</i> 2020), an open pregnancy registry, and a community study where women share the medicines they take and the side effects they notice.</p>
-            <div class="wh-tags"><a class="tag tag-accent tag-link" href="https://doi.org/10.1016/j.patter.2020.100108" target="_blank" title="Chandak & Tatonetti, Using machine learning to identify adverse drug effects posing increased risk to women, Patterns 2020">AwareDX ↗</a><a class="tag tag-accent tag-link" href="https://www.fda.gov/consumers/pregnancy-exposure-registries/list-pregnancy-exposure-registries" target="_blank" title="FDA List of Pregnancy Exposure Registries">FDA pregnancy registries ↗</a><span class="tag tag-accent">Community science</span></div>
-            <div class="wh-actions"><a href="https://invisiblewomen.vercel.app" target="_blank" class="btn btn-accent">Visit project →</a></div>
-          </div>
-        </article>
-
-        <article class="wh-card fi">
-          <div class="wh-art art-flow"><svg class="flow" viewBox="0 0 260 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Apple Watch data, to heart rate and respiratory rate, to data analysis code, to understanding pregnancy" font-family="Geist,sans-serif"><g transform="translate(0,14)"><rect x="38" y="-4" width="20" height="8" rx="2" fill="#c4b8ef"/><rect x="38" y="48" width="20" height="8" rx="2" fill="#c4b8ef"/><rect x="28" y="4" width="40" height="44" rx="11" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><path d="M48 33 l-8-8 a4.5 4.5 0 0 1 8-4 a4.5 4.5 0 0 1 8 4z" fill="#e58fa0"/><text x="86" y="26" font-size="13" font-weight="600" fill="#111827">Apple Watch</text><text x="86" y="43" font-size="10.5" fill="#6b7280">n = 1 · 792 nights</text></g><path d="M48 76 v12" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M43 84 l5 5 l5-5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0,94)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><path d="M30 20 h8 l3-6 l4 12 l3-6 h16" fill="none" stroke="#e58fa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 36 q4-6 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#7c6fcd" stroke-width="2" stroke-linecap="round"/><text x="86" y="26" font-size="13" font-weight="600" fill="#111827">Heart + breathing rate</text><text x="86" y="43" font-size="10.5" fill="#6b7280">~518k wearable readings</text></g><path d="M48 156 v12" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M43 164 l5 5 l5-5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0,174)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#7c6fcd"/><text x="48" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" font-family="ui-monospace,Menlo,monospace">&lt;/&gt;</text><text x="86" y="26" font-size="13" font-weight="600" fill="#111827">Data analysis</text><text x="86" y="43" font-size="10.5" fill="#6b7280">Python, hourly signals</text></g><path d="M48 236 v12" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M43 244 l5 5 l5-5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0,250)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><rect x="40" y="10" width="14" height="32" fill="#c4b8ef" opacity=".6"/><path d="M29 33 h9 l4-8 l4 3 l4-10 l4 15 h12" fill="none" stroke="#5b4fb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="86" y="26" font-size="13" font-weight="600" fill="#111827">Understanding pregnancy</text><text x="86" y="43" font-size="10.5" fill="#6b7280">+2.6 breaths/min, then back</text></g></svg><svg class="flow-h" viewBox="0 0 560 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Apple Watch data, to heart rate and respiratory rate, to data analysis code, to understanding pregnancy" font-family="Geist,sans-serif"><g transform="translate(22,18)"><rect x="38" y="-4" width="20" height="8" rx="2" fill="#c4b8ef"/><rect x="38" y="48" width="20" height="8" rx="2" fill="#c4b8ef"/><rect x="28" y="4" width="40" height="44" rx="11" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><path d="M48 33 l-8-8 a4.5 4.5 0 0 1 8-4 a4.5 4.5 0 0 1 8 4z" fill="#e58fa0"/></g><text x="70" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Apple Watch</text><text x="70" y="120" text-anchor="middle" font-size="10.5" fill="#6b7280">n = 1 · 792 nights</text><path d="M108 44 h52" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M154 39 l6 5 l-6 5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(162,18)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><path d="M30 20 h8 l3-6 l4 12 l3-6 h16" fill="none" stroke="#e58fa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 36 q4-6 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#7c6fcd" stroke-width="2" stroke-linecap="round"/></g><text x="210" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Heart + breathing rate</text><text x="210" y="120" text-anchor="middle" font-size="10.5" fill="#6b7280">~518k readings</text><path d="M248 44 h52" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M294 39 l6 5 l-6 5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(302,18)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#7c6fcd"/><text x="48" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" font-family="ui-monospace,Menlo,monospace">&lt;/&gt;</text></g><text x="350" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Data analysis</text><text x="350" y="120" text-anchor="middle" font-size="10.5" fill="#6b7280">Python, hourly signals</text><path d="M388 44 h52" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round"/><path d="M434 39 l6 5 l-6 5" fill="none" stroke="#c4b8ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(442,18)"><rect x="24" y="4" width="48" height="44" rx="10" fill="#fff" stroke="#7c6fcd" stroke-width="2"/><rect x="40" y="10" width="14" height="32" fill="#c4b8ef" opacity=".6"/><path d="M29 33 h9 l4-8 l4 3 l4-10 l4 15 h12" fill="none" stroke="#5b4fb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="490" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">Understanding pregnancy</text><text x="490" y="120" text-anchor="middle" font-size="10.5" fill="#6b7280">+2.6 breaths/min, then back</text></svg></div>
-          <div class="wh-body">
-            <div class="wh-meta"><span class="wh-status st-dev">Research poster</span><span class="tag">Stanford BIOS 237 · Engineering Wellness</span></div>
-            <h3 class="wh-name">Breathing Through Pregnancy with a Wearable</h3>
-            <p class="wh-by">Naomi Hassan Kahtan Alyafei &amp; Alexandra L. Ramos Figueroa</p>
-            <p class="wh-desc">We analyzed 792 nights of Apple Watch data from one pregnant participant (n = 1; ~33,000 respiratory-rate and ~485,000 heart-rate readings). Breathing rate stayed steady at 18.4 breaths/min, except during pregnancy, when it rose by 2.6 breaths/min and then returned to baseline after delivery. Breathing and heart rate moved together (r = 0.51), and both followed daily circadian rhythms. A wearable could flag changes against your own baseline instead of one fixed clinical cutoff.</p>
-            <div class="wh-tags"><span class="tag tag-accent">Wearables</span><span class="tag tag-accent">Pregnancy</span><span class="tag tag-accent">Respiratory rate</span><span class="tag tag-accent">Circadian rhythms</span></div>
-            <div class="wh-actions"><button type="button" class="btn btn-accent" id="openPoster">View poster →</button></div>
-          </div>
-        </article>
-
-        <article class="wh-card fi">
-          <div class="wh-art art-body"><img src="WebsitePics/cycle/cover.png" alt="Inside the Cycle, drawn by Alexandra" onerror="this.onerror=null;this.src='WebsitePics/WH_Body.webp'" /><span class="wh-num">03</span></div>
-          <div class="wh-body">
-            <div class="wh-meta"><span class="wh-status st-live">Interactive</span></div>
-            <h3 class="wh-name">Inside the Cycle</h3>
-            <p class="wh-desc">A day-by-day interactive diagram of the menstrual cycle: what the ovaries, uterus and hormones are doing, how a hormonal IUD or pregnancy changes it, and effects on the body you might not expect. Built to help engineers find new ideas in women's health.</p>
-            <div class="wh-tags"><span class="tag tag-accent">Menstrual cycle</span><span class="tag tag-accent">Hormones</span><span class="tag tag-accent">Hormonal IUD</span><span class="tag tag-accent">Pregnancy</span></div>
-            <div class="wh-actions"><a href="cycle.html" class="btn btn-accent">Explore the cycle →</a></div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
+    <section class="wh-courses fi">
+      <h2>Selected Stanford Coursework</h2>
+      <ul>
+        <li><span>Engineering for Women's Health<small>ENGR 307</small></span><span>Winter 2027, upcoming</span></li>
+        <li><span>McGann Women and Health Lecture Series<small>FAMMED 245</small></span><span>Autumn 2026</span></li>
+        <li><span>Frontiers in Women's Health: Clinical, Digital, and Consumer Innovation<small>BIOS 447</small></span><span>Spring 2026</span></li>
+        <li><span>Engineering Wellness: Wearable Devices for Precision Medicine Applications<small>BIOS 237</small></span><span>Winter 2026</span></li>
+      </ul>
+    </section>
+  </main>
 
   <dialog id="posterDlg" aria-label="BIOS 237 research poster">
     <div class="pd-bar">
