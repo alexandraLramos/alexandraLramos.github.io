@@ -139,6 +139,10 @@
  .o-awards{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 30px;}
  .o-awards span{display:inline-flex;gap:8px;align-items:center;}
  .o-awards b{font-weight:500;}
+ .o-awards em{font-style:normal;}
+ @media(max-width:600px){.o-awards{flex-direction:column;gap:0;margin:0 0 26px;border-top:1px solid var(--border);}
+ .o-awards span{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--border);line-height:1.35;}
+ .o-awards em b{display:block;font-size:.8rem;letter-spacing:.06em;color:var(--accent);margin-bottom:1px;}}
  .t-row{padding:34px 0;border-top:1px solid var(--border);}
  .t-kicker{font-size:.95rem;color:var(--muted);margin-bottom:6px;}
  .t-kicker b{font-weight:600;color:var(--accent-dark);margin-right:6px;}
@@ -221,7 +225,7 @@
   <section id="outreach" style="padding-top:28px;border-top:none;">
     <div class="wrap">
       <h2 class="sec-title fi">Community &amp; Service</h2>
-      <div class="o-awards fi"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8"/></svg><b>2025</b> Stanford Community Impact Award</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8"/></svg><b>2024</b> Chemical Engineering Service Award</span></div>
+      <div class="o-awards fi"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8"/></svg><em><b>2025</b> Stanford Community Impact Award</em></span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8"/></svg><em><b>2024</b> Chemical Engineering Service Award</em></span></div>
       <div class="community-grid">
 
         <div class="community-card fi">
